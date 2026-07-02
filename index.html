@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumen Semanal · 02/07/2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0a0a0a;
+    color: #eaeaea;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 16px 80px;
+  }
+  .container { max-width: 640px; margin: 0 auto; }
+  .head {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .head .label {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #c9a96e;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .head h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .head .sub {
+    font-size: 14px;
+    color: #999;
+  }
+
+  .section {
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+  }
+  .section h2 {
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #c9a96e;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .section h2 .count {
+    color: #888;
+    font-size: 11px;
+    margin-left: 8px;
+  }
+  .empty {
+    text-align: center;
+    color: #666;
+    padding: 16px;
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  .boda {
+    background: #222;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .boda:last-child { margin-bottom: 0; }
+  .boda .fecha {
+    flex: 0 0 64px;
+    text-align: center;
+    background: #2a2a2a;
+    border-radius: 8px;
+    padding: 8px 4px;
+  }
+  .boda .fecha .dia {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .boda .fecha .mes {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #999;
+    margin-top: 4px;
+  }
+  .boda .info { flex: 1; min-width: 0; }
+  .boda .info .nom {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .boda .info .lugar {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 6px;
+  }
+  .boda .info .puestos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .boda .info .puesto {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #c9a96e;
+    background: #2a2418;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .boda .info .puesto.vacio {
+    color: #666;
+    background: #1a1a1a;
+    border: 1px dashed #444;
+  }
+  .boda .info .empresa-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    display: inline-block;
+  }
+  .empresa-tag.norkevin { color: #4ade80; background: #16a34a22; }
+  .empresa-tag.astral { color: #a78bfa; background: #8b5cf622; }
+
+  .pago {
+    background: #222;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .pago:last-child { margin-bottom: 0; }
+  .pago .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .pago .persona {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .pago .monto {
+    font-size: 18px;
+    font-weight: 700;
+    color: #c9a96e;
+  }
+  .pago .meta {
+    font-size: 12px;
+    color: #888;
+  }
+  .pago .estado {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #fbbf2422;
+    color: #fbbf24;
+  }
+  .total {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #141414;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: #fff;
+  }
+  .total .amount {
+    font-size: 20px;
+    font-weight: 700;
+    color: #c9a96e;
+    margin-left: 8px;
+  }
+
+  .acciones {
+    background: linear-gradient(145deg, #1a1410 0%, #1a1a1a 100%);
+  }
+  .acciones h2 { color: #fbbf24; }
+  .accion {
+    background: #222;
+    border-left: 3px solid #fbbf24;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #c8c8c8;
+  }
+  .accion:last-child { margin-bottom: 0; }
+
+  .footer {
+    text-align: center;
+    color: #555;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 32px;
+  }
+  .footer .gold { color: #c9a96e; }
+
+  .stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat {
+    flex: 1;
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid #222;
+  }
+  .stat .n {
+    font-size: 28px;
+    font-weight: 700;
+    color: #c9a96e;
+    line-height: 1;
+  }
+  .stat .l {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 16px 12px 60px; }
+    .section { padding: 20px 16px; }
+    .boda { padding: 12px; gap: 12px; }
+    .boda .fecha { flex: 0 0 52px; }
+    .stats { gap: 8px; }
+    .stat .n { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="head">
+    <div class="label">Vista semanal</div>
+    <h1>Resumen Semanal</h1>
+    <div class="sub">Jue 2 Jul — Jue 9 Jul</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="n">1</div>
+      <div class="l">Bodas 7d</div>
+    </div>
+    <div class="stat">
+      <div class="n">0</div>
+      <div class="l">Pagos sem</div>
+    </div>
+    <div class="stat">
+      <div class="n">1</div>
+      <div class="l">Acciones</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Bodas proximos 7 dias <span class="count">1</span></h2>
+    <div class="boda">
+      <div class="fecha">
+        <div class="dia">04</div>
+        <div class="mes">Jul</div>
+      </div>
+      <div class="info">
+        <div class="nom">CARLOS ZELAYA</div>
+        <div class="lugar">Montes de Maria, (Events + Residencia) Filadelfia</div>
+        <div class="puestos">
+          <span class="empresa-tag norkevin">NORKEVIN</span>
+          <span class="puesto">F1: kevin Lemus</span><span class="puesto vacio">F2: vacio</span><span class="puesto vacio">V1: vacio</span><span class="puesto vacio">V2: vacio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Pagos pendientes esta semana <span class="count">0</span></h2>
+    <div class="empty">Ningun pago pendiente vence esta semana</div>
+  </div>
+
+  <div class="section acciones">
+    <h2>Acciones sugeridas <span class="count">1</span></h2>
+    <div class="accion">Revisar equipo de <strong>CARLOS ZELAYA</strong> (04/07) — solo 1 puesto(s) asignado(s)</div>
+  </div>
+
+  <div class="footer">
+    <span class="gold">Norkito</span> · Resumen Semanal · 2026-07-02 00:52
+  </div>
+</div>
+</body>
+</html>
